@@ -23,5 +23,5 @@ jobs:
 
       - name: List files in repository
         run: |
-          echo "My friend ${{inputs.myName}} ** The repository ${{github.repository}} contains the following files:"
+          echo "My friend ${{github.event.inputs.name}} ** The repository ${{github.repository}} contains the following files:"
           tree
