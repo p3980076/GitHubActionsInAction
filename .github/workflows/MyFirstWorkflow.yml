@@ -1,17 +1,22 @@
-name: My First Worklflow
+name: My First Workflow
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      name:
+        description: 'Your name'
+        required: true
+        default: 'Nikolas'
 
 jobs:
   FirstJob:
     runs-on: ubuntu-latest
 
     steps:
-      - run: echo "My name is Nikolas"
+      - run: echo "My name is ${{github.event.inputs.name}}"
       
       - name: Checkout
         uses: actions/checkout@v6.1.0
