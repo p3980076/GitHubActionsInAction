@@ -1,15 +1,10 @@
-name: My First Workflow
+name: My First Worklflow
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
-    inputs:
-      name:
-        description: 'Your name'
-        required: true
-        default: 'Nikolas'
 
 jobs:
   FirstJob:
@@ -23,5 +18,5 @@ jobs:
 
       - name: List files in repository
         run: |
-          echo "The repository ${{github.repository}} contains the following files:"
+          echo "My friend ${{inputs.myName}} ** The repository ${{github.repository}} contains the following files:"
           tree
