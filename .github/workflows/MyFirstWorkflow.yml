@@ -15,5 +15,8 @@ jobs:
       
       - name: Checkout
         uses: actions/checkout@v6.1.0
-      
-      
+
+      - name: List files in repository
+        run: |
+          echo "The repository ${{github.repository}} contains the following files:"
+          tree
